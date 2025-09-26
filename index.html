@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Credit Cards - Find Your Perfect Match</title>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Updated color scheme to be more modern and vibrant */
+            --background: #ffffff;
+            --foreground: #1e293b;
+            --card: #f8fafc;
+            --card-foreground: #0f172a;
+            --primary: #0f172a;
+            --primary-foreground: #ffffff;
+            --secondary: #3b82f6;
+            --secondary-foreground: #ffffff;
+            --accent: #10b981;
+            --accent-secondary: #f59e0b;
+            --muted: #f1f5f9;
+            --muted-foreground: #475569;
+            --border: #e2e8f0;
+            --radius: 0.75rem;
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            --gradient-accent: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--background) url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--foreground);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: var(--background);
+            box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: box-shadow 0.3s;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            font-family: 'Geist', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .logo::before {
+            content: "💳";
+            font-size: 1.5rem;
+            margin-right: 0.3rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.2rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--foreground);
+            font-weight: 500;
+            font-size: 1.08rem;
+            letter-spacing: 0.01em;
+            position: relative;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .nav-links a:hover {
+            background: var(--muted);
+            color: var(--secondary);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: var(--gradient-primary);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: var(--gradient-primary);
+            color: var(--secondary-foreground);
+            padding: 0.9rem 2.2rem;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.18);
+            font-size: 1.08rem;
+            letter-spacing: 0.01em;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.22);
+            filter: brightness(1.08);
+        }
+        .cta-button.secondary {
+            background: var(--gradient-accent);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.18);
+        }
+        .cta-button.secondary:hover {
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.22);
+        }
+
+        /* Mobile nav */
+        .mobile-nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                right: 20px;
+                background: var(--background);
+                box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+                border-radius: var(--radius);
+                flex-direction: column;
+                gap: 1.2rem;
+                padding: 1.5rem 2rem;
+                z-index: 1001;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .mobile-nav-toggle {
+                display: block;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--muted) 0%, var(--background) 60%, #fef3c7 100%);
+            padding: 6rem 0 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            height: 120px;
+            background: url('data:image/svg+xml;utf8,<svg width="100%" height="100" viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0C360 100 1080 0 1440 100V100H0V0Z" fill="%23e0e7ef"/></svg>');
+            background-size: cover;
+            opacity: 0.5;
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1.2s cubic-bezier(.23,1.01,.32,1) both;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px);}
+            to { opacity: 1; transform: none;}
+        }
+        .hero h1 {
+            font-family: 'Geist', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 1.3rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+        .hero p {
+            font-size: 1.35rem;
+            color: var(--muted-foreground);
+            margin-bottom: 2.7rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.2rem;
+        }
+
+        /* Trust Indicators */
+        .trust-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin: 4rem 0;
+            flex-wrap: wrap;
+        }
+        .trust-item {
+            text-align: center;
+            transition: transform 0.3s;
+            background: var(--background);
+            border-radius: 1.2rem;
+            padding: 1.2rem 2rem;
+            box-shadow: 0 2px 12px rgba(59,130,246,0.04);
+        }
+        .trust-item:hover {
+            transform: translateY(-5px) scale(1.04);
+            box-shadow: 0 8px 32px rgba(59,130,246,0.10);
+        }
+        .trust-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.18);
+        }
+        .trust-item h3 {
+            font-family: 'Geist', sans-serif;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        /* Cards Grid */
+        .cards-section {
+            padding: 5rem 0 4rem 0;
+        }
+        .section-title {
+            font-family: 'Geist', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.13rem;
+            color: var(--muted-foreground);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2.2rem;
+            margin-bottom: 3rem;
+        }
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 2.2rem 2rem 2.7rem 2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+            transition: all 0.25s cubic-bezier(.23,1.01,.32,1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            min-height: 520px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+        .card.premium::before {
+            background: var(--gradient-accent);
+        }
+        .card.business::before {
+            background: linear-gradient(135deg, var(--accent-secondary) 0%, #d97706 100%);
+        }
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 48px rgba(59,130,246,0.13);
+            border-color: var(--secondary);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .card-title {
+            font-family: 'Geist', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--card-foreground);
+        }
+        .card-type {
+            padding: 0.38rem 1.1rem;
+            border-radius: 25px;
+            font-size: 0.89rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .card-type.cashback {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+
+        .card-type.travel {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .card-type.business {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .card-type.premium {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+        }
+
+        .card-type.student {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+
+        .card-type.secured {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+            color: white;
+        }
+
+        .card-benefits {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        .card-benefits li {
+            padding: 0.7rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-weight: 500;
+            font-size: 1.01rem;
+        }
+        .card-benefits li::before {
+            content: "✓";
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            margin-top: auto;
+        }
+        .card-footer .cta-button {
+            position: absolute;
+            right: 2rem;
+            bottom: 2rem;
+            padding: 0.7rem 1.5rem;
+            font-size: 1rem;
+            z-index: 2;
+        }
+        .apr-info {
+            font-size: 0.89rem;
+            color: var(--muted-foreground);
+            font-weight: 500;
+        }
+
+        /* Features Section */
+        .features {
+            background: var(--muted);
+            padding: 5rem 0 4rem 0;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+        .feature {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: var(--background);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .feature:hover {
+            transform: translateY(-5px) scale(1.03);
+        }
+        .feature-icon {
+            width: 90px;
+            height: 90px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2.2rem;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.13);
+        }
+        .feature h3 {
+            font-family: 'Geist', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        .feature p {
+            color: var(--muted-foreground);
+            font-size: 1.08rem;
+        }
+
+        /* Payment Methods Section */
+        .payment-methods {
+            padding: 6rem 0 5rem 0;
+            background: linear-gradient(135deg, var(--background) 0%, var(--muted) 100%);
+        }
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .payment-method {
+            background: var(--background);
+            padding: 2rem 1.2rem;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .payment-method:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.13);
+        }
+        .payment-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .payment-method h3 {
+            font-family: 'Geist', sans-serif;
+            font-size: 1.13rem;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+            color: var(--foreground);
+        }
+        .payment-method p {
+            color: var(--muted-foreground);
+            font-size: 0.97rem;
+        }
+        .payment-logos {
+            text-align: center;
+            padding: 2rem 0 0.5rem 0;
+            border-top: 1px solid var(--border);
+        }
+        .logo-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .payment-logo {
+            padding: 0.7rem 1.3rem;
+            background: var(--background);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-weight: 700;
+            font-size: 0.89rem;
+            color: var(--muted-foreground);
+            transition: all 0.2s;
+        }
+        .payment-logo:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            transform: scale(1.06);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(30,41,59,0.18);
+            backdrop-filter: blur(7px);
+            animation: fadeInModal 0.4s;
+            overflow-y: auto; /* enable scrolling inside overlay */
+            -webkit-overflow-scrolling: touch;
+            padding: 1.5rem; /* gives space so content isn't flush to edges on small screens */
+        }
+        .modal-content {
+            background: var(--background);
+            margin: 3% auto;
+            padding: 2.5rem 2rem;
+            border-radius: var(--radius);
+            width: 95%;
+            max-width: 540px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.22);
+            animation: modalPop 0.5s cubic-bezier(.23,1.01,.32,1);
+            max-height: calc(100vh - 3rem); /* limit height to viewport */
+            overflow-y: auto; /* allow the modal content itself to scroll */
+        }
+        @keyframes fadeInModal {
+            from { opacity: 0;}
+            to { opacity: 1;}
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.93) translateY(40px);}
+            to { opacity: 1; transform: none;}
+        }
+        .close {
+            color: var(--muted-foreground);
+            position: absolute;
+            top: 18px; right: 22px;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s;
+            z-index: 2;
+        }
+        .close:hover {
+            color: var(--secondary);
+        }
+        .modal h2 {
+            font-family: 'Geist', sans-serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Form Styles - Floating Labels */
+        .form-group {
+            position: relative;
+            margin-bottom: 1.6rem;
+        }
+        /* hide visual labels (keep for screen readers) */
+        .form-group label {
+            position: absolute !important;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* placeholder styling */
+        .form-group input::placeholder,
+        .form-group textarea::placeholder,
+        .form-group select::placeholder {
+            color: #9aa6b2;
+            transition: opacity .14s ease;
+        }
+        .form-group input:focus::placeholder,
+        .form-group textarea:focus::placeholder,
+        .form-group select:focus::placeholder {
+            opacity: 0.4;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            background: var(--background);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: 'Manrope', sans-serif;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.09);
+        }
+
+        /* keep checkbox label visible */
+        .form-group.checkbox-group label {
+            position: static;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--muted-foreground);
+            font-size: 1rem;
+        }
+
+        /* Fix terms checkbox layout (override floating-label rules) */
+        .form-group.checkbox-group {
+            position: relative;
+            margin-bottom: 1.2rem;
+        }
+        .form-group.checkbox-group label {
+            position: static; /* override absolute floating label */
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: transparent;
+            padding: 0;
+            color: var(--muted-foreground);
+            font-size: 1rem;
+        }
+        .form-group.checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            flex: 0 0 auto;
+        }
+        .form-group.checkbox-group a { color: #3b82f6; text-decoration: underline; }
+
+        /* ensure submit button sits below checkbox */
+        .submit-btn { margin-top: 0.8rem; }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--primary-foreground);
+            padding: 4rem 0 2rem;
+            border-top: 4px solid #3b82f6;
+            position: relative;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-section h4 {
+            font-family: 'Geist', sans-serif;
+            font-size: 1.13rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .footer-section ul {
+            list-style: none;
+        }
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-section ul li a {
+            color: var(--primary-foreground);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        .footer-section ul li a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.13);
+            padding-top: 1rem;
+            text-align: center;
+            opacity: 0.85;
+            font-size: 0.98rem;
+        }
+        .footer-social {
+            margin-top: 1.2rem;
+            text-align: center;
+        }
+        .footer-social a {
+            display: inline-block;
+            margin: 0 0.5rem;
+            color: #fff;
+            opacity: 0.7;
+            font-size: 1.4rem;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        .footer-social a:hover {
+            opacity: 1;
+            transform: scale(1.15);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.1rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .trust-indicators { gap: 2rem; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 600px) {
+            .container { padding: 0 8px; }
+            .footer-content { grid-template-columns: 1fr; }
+            .modal-content { padding: 1.2rem 0.5rem; }
+        }
+
+        /* CTA header tweak for accessibility & prominence */
+        .cta-button.header-apply {
+            padding: 1rem 2.6rem;
+            font-size: 1.12rem;
+            border-radius: 1rem;
+            box-shadow: 0 6px 28px rgba(59,130,246,0.18);
+        }
+        .cta-button.header-apply:focus {
+            outline: 3px solid rgba(59,130,246,0.18);
+            outline-offset: 4px;
+        }
+
+        /* Small payment chooser modal */
+        #paymentChooser {
+            display: none;
+            position: fixed;
+            z-index: 1010;
+            left: 0; top: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(15,23,42,0.3);
+            backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+        }
+        #paymentChooser .chooser {
+            background: var(--background);
+            padding: 1.4rem;
+            border-radius: 12px;
+            width: 92%;
+            max-width: 420px;
+            box-shadow: 0 18px 50px rgba(2,6,23,0.28);
+            text-align: center;
+        }
+        .payment-option {
+            display: inline-flex;
+            gap: .7rem;
+            align-items: center;
+            justify-content: center;
+            margin: .45rem;
+            padding: 0.7rem 1rem;
+            border-radius: 10px;
+            background: var(--muted);
+            cursor: pointer;
+            border: 1px solid var(--border);
+            min-width: 140px;
+            font-weight: 600;
+        }
+        .payment-option:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(2,6,23,0.08);
+            background: #fff;
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+        .chooser .note { color: var(--muted-foreground); margin-top: .6rem; font-size: .95rem; }
+
+        /* Stylish submit button */
+        .submit-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            width: 100%;
+            padding: 0.9rem 1.4rem;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(90deg, #3b82f6 0%, #6366f1 50%, #8b5cf6 100%);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 8px 30px rgba(59,130,246,0.18), inset 0 -2px 8px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .submit-btn .btn-icon { width: 18px; height: 18px; display: inline-block; flex: 0 0 auto; }
+        .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(59,130,246,0.22); filter: brightness(1.03); }
+        .submit-btn:active { transform: translateY(-1px) scale(.995); }
+        .submit-btn:focus { outline: 3px solid rgba(59,130,246,0.14); outline-offset: 4px; box-shadow: 0 18px 40px rgba(59,130,246,0.22); }
+
+        /* subtle glossy overlay */
+        .submit-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 999px;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 55%, rgba(255,255,255,0) 100%);
+            mix-blend-mode: overlay;
+        }
+
+        /* small responsive tweak */
+        @media (max-width:420px) {
+            .submit-btn { padding: 0.78rem 1rem; font-size: 0.95rem; }
+            .submit-btn .btn-icon { width: 16px; height:16px; }
+        }
+
+        /* ...existing code... */
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">CreditPro+</div>
+            <ul class="nav-links">
+                <li><a href="#cards">Credit Cards</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <!-- header Apply Now: opens payment-method chooser; requires admin login check -->
+            <a href="#" id="headerApply" class="cta-button header-apply"
+               role="button" aria-haspopup="dialog" aria-controls="paymentChooser"
+               onclick="openPaymentChooser('Premium Credit Card'); return false;">
+               Apply Now
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <!-- Updated hero messaging to be more compelling and modern -->
+                <h1>Unlock Your Financial Potential</h1>
+                <p>Discover premium credit cards tailored to your lifestyle. Earn maximum rewards, build exceptional credit, and access exclusive benefits that transform how you spend and save.</p>
+                <div class="hero-buttons">
+                    <a href="#cards" class="cta-button">Explore Premium Cards</a>
+                    <a href="#" class="cta-button secondary" onclick="openModal()">Get Pre-Approved</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Indicators -->
+    <section class="container">
+        <div class="trust-indicators">
+            <div class="trust-item">
+                <div class="trust-icon">🔒</div>
+                <h3>Bank-Level Security</h3>
+                <p>Military-grade 256-bit encryption protects your data</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">⚡</div>
+                <h3>Instant Decisions</h3>
+                <p>Get approved in under 30 seconds with AI-powered processing</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🏆</div>
+                <h3>Award-Winning Platform</h3>
+                <p>Rated #1 credit card marketplace by 2M+ customers</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Credit Cards Section -->
+    <section id="cards" class="cards-section">
+        <div class="container">
+            <h2 class="section-title">Premium Credit Card Collection</h2>
+            <p class="section-subtitle">Handpicked cards offering the best rewards, lowest rates, and most exclusive benefits in the market</p>
+            <div class="cards-grid">
+                <!-- Enhanced existing cards and added 3 new card options -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Ultimate Cashback</h3>
+                        <span class="card-type cashback">Cashback</span>
+                    </div>
+                    <ul class="card-benefits">
+                        <li>5% cash back on rotating quarterly categories</li>
+                        <li>2% cash back on gas and groceries</li>
+                        <li>1% cash back on all other purchases</li>
+                        <li>$300 welcome bonus after spending $1,000</li>
+                        <li>No annual fee forever</li>
+                        <li>0% intro APR for 18 months</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="apr-info">13.99% - 23.99% Variable APR</div>
+                        <button class="cta-button" onclick="openModal('Ultimate Cashback')">Apply</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Travel Elite Pro</h3>
+                        <span class="card-type travel">Travel</span>
+                    </div>
+                    <ul class="card-benefits">
+                        <li>5x points on flights and hotels</li>
+                        <li>3x points on travel and dining worldwide</li>
+                        <li>75,000 bonus points welcome offer</li>
+                        <li>Priority Pass airport lounge access</li>
+                        <li>No foreign transaction fees</li>
+                        <li>Comprehensive travel insurance</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="apr-info">15.99% - 22.99% Variable APR</div>
+                        <button class="cta-button" onclick="openModal('Travel Elite Pro')">Apply</button>
+                    </div>
+                </div>
+
+                <div class="card business">
+                    <div class="card-header">
+                        <h3 class="card-title">Business Platinum</h3>
+                        <span class="card-type business">Business</span>
+                    </div>
+                    <ul class="card-benefits">
+                        <li>3x points on business purchases</li>
+                        <li>2x points on travel and shipping</li>
+                        <li>$750 welcome bonus</li>
+                        <li>Advanced expense management tools</li>
+                        <li>Unlimited employee cards at no cost</li>
+                        <li>24/7 dedicated business support</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="apr-info">12.99% - 20.99% Variable APR</div>
+                        <button class="cta-button" onclick="openModal('Business Platinum')">Apply</button>
+                    </div>
+                </div>
+
+                <div class="card premium">
+                    <div class="card-header">
+                        <h3 class="card-title">Luxury Rewards</h3>
+                        <span class="card-type premium">Premium</span>
+                    </div>
+                    <ul class="card-benefits">
+                        <li>4x points on dining and entertainment</li>
+                        <li>3x points on travel and luxury purchases</li>
+                        <li>100,000 bonus points welcome offer</li>
+                        <li>Concierge service and lifestyle benefits</li>
+                        <li>Exclusive access to events and experiences</li>
+                        <li>Premium travel credits and upgrades</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="apr-info">16.99% - 24.99% Variable APR</div>
+                        <button class="cta-button" onclick="openModal('Luxury Rewards')">Apply</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Student Advantage</h3>
+                        <span class="card-type student">Student</span>
+                    </div>
+                    <ul class="card-benefits">
+                        <li>2% cash back on gas and restaurants</li>
+                        <li>1% cash back on all purchases</li>
+                        <li>$100 welcome bonus</li>
+                        <li>No annual fee</li>
+                        <li>Credit education resources</li>
+                        <li>Graduation bonus after 5 on-time payments</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="apr-info">17.99% - 25.99% Variable APR</div>
+                        <button class="cta-button" onclick="openModal('Student Advantage')">Apply</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Secured Builder</h3>
+                        <span class="card-type secured">Secured</span>
+                    </div>
+                    <ul class="card-benefits">
+                        <li>Build credit with responsible use</li>
+                        <li>1% cash back on all purchases</li>
+                        <li>No annual fee</li>
+                        <li>Automatic credit line reviews</li>
+                        <li>Graduate to unsecured card</li>
+                        <li>Free credit score monitoring</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="apr-info">22.99% Variable APR</div>
+                        <button class="cta-button" onclick="openModal('Secured Builder')">Apply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose CreditPro+?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Matching</h3>
+                    <p>Our advanced AI analyzes your spending patterns, credit profile, and financial goals to recommend the perfect credit cards for maximum rewards and benefits.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💎</div>
+                    <h3>Exclusive Premium Offers</h3>
+                    <p>Access limited-time promotions, enhanced welcome bonuses, and special rates available only through our premium partnership network.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📈</div>
+                    <h3>Credit Optimization Tools</h3>
+                    <p>Monitor your credit score, track spending patterns, and receive personalized recommendations to maximize your rewards and improve your credit health.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Added new payment methods section after features -->
+    <section id="payment-methods" class="payment-methods">
+        <div class="container">
+            <h2 class="section-title">Secure Payment Methods</h2>
+            <p class="section-subtitle">We accept all major payment methods for application fees and services</p>
+            <div class="payment-grid">
+                <div class="payment-method">
+                    <div class="payment-icon">💳</div>
+                    <h3>Credit Cards</h3>
+                    <p>Visa, Mastercard, American Express, Discover</p>
+                </div>
+                <div class="payment-method">
+                    <div class="payment-icon">🏦</div>
+                    <h3>Bank Transfer</h3>
+                    <p>Direct bank transfers and ACH payments</p>
+                </div>
+                <div class="payment-method">
+                    <div class="payment-icon">📱</div>
+                    <h3>Digital Wallets</h3>
+                    <p>PayPal, Apple Pay, Google Pay, Samsung Pay</p>
+                </div>
+                <div class="payment-method">
+                    <div class="payment-icon">🔒</div>
+                    <h3>Secure Processing</h3>
+                    <p>256-bit SSL encryption and PCI compliance</p>
+                </div>
+            </div>
+            <div class="payment-logos">
+                <div class="logo-grid">
+                    <div class="payment-logo">VISA</div>
+                    <div class="payment-logo">MASTERCARD</div>
+                    <div class="payment-logo">AMEX</div>
+                    <div class="payment-logo">DISCOVER</div>
+                    <div class="payment-logo">PAYPAL</div>
+                    <div class="payment-logo">APPLE PAY</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Small Payment Method Chooser (opened from header Apply Now) -->
+    <div id="paymentChooser" tabindex="-1" aria-hidden="true">
+        <div class="chooser" role="dialog" aria-modal="true" aria-labelledby="chooserTitle">
+            <h3 id="chooserTitle" style="margin-bottom:.6rem;">Choose a payment method</h3>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:.6rem;">
+                <div class="payment-option" onclick="selectPaymentAndOpen('credit-card')">Credit / Debit Card</div>
+                <div class="payment-option" onclick="selectPaymentAndOpen('bank-transfer')">Bank Transfer</div>
+                <div class="payment-option" onclick="selectPaymentAndOpen('paypal')">PayPal</div>
+                <div class="payment-option" onclick="selectPaymentAndOpen('mobile-money')">Mobile Money</div>
+            </div>
+            <div class="note">You will be asked to confirm payment details on the next step.</div>
+            <div style="margin-top: 0.9rem;">
+                <button class="cta-button" onclick="closePaymentChooser()" style="background:#ef4444;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Modal -->
+    <div id="applicationModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()" role="button" aria-label="Close form">&times;</span>
+            <h2 id="modalTitle">Apply for Premium Credit Card</h2>
+
+            <!-- simplified form: only Full Name + Payment Method -->
+            <form id="applicationForm" onsubmit="submitApplication(event)" autocomplete="on" novalidate>
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Full Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method *</label>
+                    <!-- replaced select with an input + datalist for auto-suggest -->
+                    <input list="paymentMethods" id="paymentMethod" name="paymentMethod" placeholder="Select Payment Method" required oninput="togglePaymentFields()" autocomplete="off">
+                    <datalist id="paymentMethods">
+                        <option value="Credit Card"></option>
+                        <option value="Debit Card"></option>
+                        <option value="Bank Transfer"></option>
+                        <option value="PayPal"></option>
+                        <option value="Mobile Money"></option>
+                    </datalist>
+                </div>
+
+                <div id="mobileMoneyFields" style="display: none;">
+                    <div class="form-group">
+                        <label for="mobileMoneyNumber">Mobile Money Number *</label>
+                        <input type="text" id="mobileMoneyNumber" name="mobileMoneyNumber" placeholder="Mobile Money Number (e.g. 0241234567)">
+                    </div>
+                </div>
+
+                <!-- replace the old terms block with this -->
+                <div class="form-group checkbox-group">
+                    <label for="termsCheckbox">
+                        <input type="checkbox" id="termsCheckbox" name="terms" required>
+                        <span>I agree to the <a href="#" aria-label="Terms and Conditions">Terms and Conditions</a> *</span>
+                    </label>
+                </div>
+
+                <!-- replace the old submit button with the enhanced button -->
+                <button type="submit" class="submit-btn" aria-label="Submit Application">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <path d="M5 12h14" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 5l7 7-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Submit Application
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Report an Issue Modal -->
+    <div id="issueModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeIssueModal()">&times;</span>
+            <h2>Report an Issue</h2>
+            <form id="issueForm" onsubmit="submitIssue(event)">
+                <div class="form-group">
+                    <label for="issueName">Your Name *</label>
+                    <input id="issueName" type="text" name="issueName" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="issueEmail">Your Email *</label>
+                    <input id="issueEmail" type="email" name="issueEmail" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <label for="issueType">Issue Type *</label>
+                    <select id="issueType" name="issueType" required>
+                        <option value="" disabled selected>Select an Issue</option>
+                        <option value="technical">Technical Problem</option>
+                        <option value="application">Application Issue</option>
+                        <option value="payment">Payment Issue</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="issueMessage">Describe the Issue *</label>
+                    <textarea id="issueMessage" name="issueMessage" required placeholder="Please describe your issue in detail..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Issue</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating "Report an Issue" Button -->
+    <button 
+        onclick="openIssueModal()" 
+        style="position:fixed;bottom:30px;left:30px;z-index:1002;background:#ef4444;color:#fff;border:none;padding:14px 22px;border-radius:30px;box-shadow:0 4px 16px rgba(239,68,68,0.18);font-size:1rem;cursor:pointer;">
+        Report an Issue
+    </button>
+
+    <script>
+        // Mobile nav toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelector('.nav-links');
+            const mobileToggle = document.createElement('button');
+            mobileToggle.className = 'mobile-nav-toggle';
+            mobileToggle.innerHTML = '☰';
+            mobileToggle.onclick = function() {
+                navLinks.classList.toggle('open');
+            };
+            document.querySelector('nav').insertBefore(mobileToggle, navLinks);
+
+            // Close nav on link click (mobile)
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => navLinks.classList.remove('open'));
+            });
+        });
+
+        // openModal stays compatible with card buttons
+        function openModal(cardType) {
+            const modal = document.getElementById('applicationModal');
+            modal.style.display = 'block';
+            modal.setAttribute('aria-hidden', 'false');
+            if (cardType) {
+                document.getElementById('modalTitle').textContent = `Apply for ${cardType}`;
+                // set hidden input cardType
+                let cardTypeInput = document.getElementById('modalCardType');
+                if (!cardTypeInput) {
+                    cardTypeInput = document.createElement('input');
+                    cardTypeInput.type = 'hidden';
+                    cardTypeInput.name = 'cardType';
+                    cardTypeInput.id = 'modalCardType';
+                    document.getElementById('applicationForm').appendChild(cardTypeInput);
+                }
+                cardTypeInput.value = cardType;
+            } else {
+                document.getElementById('modalTitle').textContent = 'Apply for Premium Credit Card';
+            }
+            // focus first input for accessibility
+            setTimeout(() => {
+                const first = document.querySelector('#applicationForm input, #applicationForm select, #applicationForm textarea');
+                if (first) first.focus();
+            }, 80);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('applicationModal');
+            modal.style.display = 'none';
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        // New: Payment chooser flow (header Apply Now)
+        function openPaymentChooser(defaultCardType) {
+            // If admin detection required, redirect admin users to login
+            // (server sessions not available from client-side; site keeps a simple local flag for demo)
+            if (localStorage.getItem('isAdmin') === 'true') {
+                // Admins must login via admin login page
+                window.location.href = 'login.html';
+                return;
+            }
+            // store the default card type so it can be applied after payment selection
+            document.getElementById('paymentChooser').dataset.defaultCard = defaultCardType || '';
+            document.getElementById('paymentChooser').style.display = 'flex';
+            document.getElementById('paymentChooser').setAttribute('aria-hidden','false');
+            // trap focus briefly by focusing chooser
+            setTimeout(()=> document.getElementById('paymentChooser').focus(), 50);
+        }
+        function closePaymentChooser() {
+            document.getElementById('paymentChooser').style.display = 'none';
+            document.getElementById('paymentChooser').setAttribute('aria-hidden','true');
+        }
+
+        // Called when a payment option is selected from chooser
+        function selectPaymentAndOpen(paymentMethod) {
+            const defaultCard = document.getElementById('paymentChooser').dataset.defaultCard || 'Premium Credit Card';
+            closePaymentChooser();
+            // Open the application modal and preselect payment + card type
+            openModal(defaultCard);
+            // Ensure cardType hidden input is set
+            let cardTypeInput = document.getElementById('modalCardType');
+            if (!cardTypeInput) {
+                cardTypeInput = document.createElement('input');
+                cardTypeInput.type = 'hidden';
+                cardTypeInput.name = 'cardType';
+                cardTypeInput.id = 'modalCardType';
+                document.getElementById('applicationForm').appendChild(cardTypeInput);
+            }
+            cardTypeInput.value = defaultCard;
+
+            // preselect payment method in form after modal rendered
+            setTimeout(() => {
+                const pmSelect = document.getElementById('paymentMethod');
+                if (pmSelect) {
+                    pmSelect.value = paymentMethod;
+                    togglePaymentFields(); // show appropriate fields
+                    // focus payment field
+                    pmSelect.focus();
+                }
+            }, 80);
+        }
+
+        // Wire application form submission client-side only
+        // existing submitApplication already present below in file; ensure it's used by the form
+        // remove default form action to avoid server POST (form has no action attribute now)
+
+        // Accessibility: close payment chooser or modal by pressing Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const chooser = document.getElementById('paymentChooser');
+                if (chooser && chooser.style.display === 'flex') closePaymentChooser();
+                const appModal = document.getElementById('applicationModal');
+                if (appModal && appModal.style.display === 'block') closeModal();
+            }
+        });
+
+        // Ensure togglePaymentFields works for programmatic selection too
+        // original function already exists below and will update required attributes accordingly
+
+        // Hook the form to client submission: if someone submits without JS we fall back to a message
+        const appForm = document.getElementById('applicationForm');
+        if (appForm) {
+            appForm.addEventListener('submit', function(e) {
+                // submitApplication will be called because onsubmit attribute is set; this guard avoids double runs
+            });
+        }
+
+        // show/hide mobile money field
+        function togglePaymentFields() {
+            const pm = document.getElementById('paymentMethod').value;
+            const mobileBlock = document.getElementById('mobileMoneyFields');
+            if (pm === 'mobile-money') {
+                mobileBlock.style.display = 'block';
+                document.getElementById('mobileMoneyNumber').setAttribute('required','required');
+            } else {
+                mobileBlock.style.display = 'none';
+                const mm = document.getElementById('mobileMoneyNumber');
+                if (mm) {
+                    mm.removeAttribute('required');
+                    mm.value = '';
+                }
+            }
+        }
+
+        // client-side submit only: validate and show in-page success
+        function submitApplication(e) {
+            e.preventDefault();
+            const fullName = (document.getElementById('fullName').value || '').trim();
+            const paymentMethod = (document.getElementById('paymentMethod').value || '').trim();
+            const mobileNumber = (document.getElementById('mobileMoneyNumber') || {}).value || '';
+            const termsChecked = document.getElementById('terms').checked;
+
+            const errors = [];
+            if (!fullName || fullName.length < 2) errors.push('Please enter your full name.');
+            if (!paymentMethod) errors.push('Please select a payment method.');
+            if (paymentMethod === 'mobile-money' && (!mobileNumber || mobileNumber.length < 7)) errors.push('Please enter a valid Mobile Money number.');
+            if (!termsChecked) errors.push('You must agree to the Terms and Conditions.');
+
+            if (errors.length) {
+                alert(errors.join('\\n'));
+                return;
+            }
+
+            // show simple success inside modal
+            const modalContent = document.querySelector('#applicationModal .modal-content');
+            modalContent.innerHTML = `
+                <div style="text-align:center;padding:2rem;">
+                    <h2 style="color:#10b981">Application Received</h2>
+                    <p>Thank you, <strong>${escapeHtml(fullName)}</strong>.</p>
+                    <p>Payment method: <strong>${escapeHtml(paymentMethod.replace('-', ' '))}</strong></p>
+                    ${paymentMethod === 'mobile-money' ? `<p>Mobile Money: <strong>${escapeHtml(mobileNumber)}</strong></p>` : ''}
+                    <p style="color:#475569;margin-top:8px;">We will contact you shortly. This is a client-side confirmation — to persist applications on the server, enable server submission.</p>
+                    <div style="margin-top:16px;"><button onclick="closeModal()" class="cta-button">Close</button></div>
+                </div>
+            `;
+        }
+
+        // simple HTML escape for injected values
+        function escapeHtml(str){
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // JS fallback: add/remove `.has-value` while typing for browsers that don't support :placeholder-shown
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.form-group input, .form-group textarea').forEach(function(el){
+                if (el.value && el.value.trim() !== '') el.classList.add('has-value');
+                el.addEventListener('input', function(){
+                    if (el.value && el.value.trim() !== '') el.classList.add('has-value');
+                    else el.classList.remove('has-value');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

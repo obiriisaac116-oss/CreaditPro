@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Admin Login</title>
+
+    <style>
+      :root{
+        --card-bg: rgba(255,255,255,0.22);
+        --card-bg-hover: rgba(255,255,255,0.34);
+        --accent: #3b82f6;
+        --accent-contrast: #fff;
+        --focus-ring: 4px;
+      }
+
+      html,body{height:100%;margin:0;padding:0;}
+
+      body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        min-height: 100vh;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: url('images/obiri.jpg') center center/cover no-repeat;
+        /* stronger background dim + blur for contrast */
+        background-color: rgba(6,12,34,0.28);
+        background-blend-mode: overlay;
+      }
+
+      /* Small top-left link to site/apply */
+      .top-link {
+        position: fixed;
+        left: 12px;
+        top: 12px;
+        z-index: 1100;
+        background: rgba(255,255,255,0.12);
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight:600;
+        box-shadow: 0 6px 20px rgba(2,6,23,0.35);
+        backdrop-filter: blur(6px);
+      }
+      .top-link:focus { outline: 3px solid rgba(59,130,246,0.18); outline-offset:3px; }
+
+      .card {
+        background: var(--card-bg);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        padding: 1.25rem 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 36px rgba(2,6,23,0.3);
+        width: 300px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        align-items: stretch;
+        transition: box-shadow 0.22s, transform 0.22s, background 0.22s;
+      }
+      .card:hover {
+        box-shadow: 0 18px 48px rgba(2,6,23,0.36);
+        transform: translateY(-6px);
+        background: var(--card-bg-hover);
+      }
+
+      .card h1 {
+        margin:0 0 0.25rem 0;
+        color: #07204a;
+        font-size:1.15rem;
+      }
+
+      label.visually-hidden {
+        position: absolute !important;
+        height: 1px; width: 1px;
+        overflow: hidden; clip: rect(1px,1px,1px,1px);
+        white-space: nowrap; border:0; padding:0; margin:0;
+      }
+
+      .field {
+        display:flex;
+        flex-direction:column;
+        gap:6px;
+      }
+      .field input[type="text"],
+      .field input[type="password"]{
+        padding: 0.65rem;
+        border-radius: 8px;
+        border: 1px solid rgba(2,6,23,0.08);
+        font-size: 0.95rem;
+        outline: none;
+        width:100%;
+        box-sizing:border-box;
+        background: rgba(255,255,255,0.85);
+      }
+      .field input:focus{
+        border-color: var(--accent);
+        box-shadow: 0 6px 18px rgba(59,130,246,0.12);
+      }
+
+      .actions {
+        display:flex;
+        align-items:center;
+        gap:8px;
+        justify-content:space-between;
+        margin-top:4px;
+      }
+
+      .remember {
+        display:flex;
+        align-items:center;
+        gap:8px;
+        font-size:0.9rem;
+        color:#07204a;
+      }
+
+      .error {
+        color: #b91c1c;
+        font-size: 0.9rem;
+      }
+
+      .submit {
+        padding: 0.6rem;
+        border-radius: 8px;
+        border: none;
+        background: var(--accent);
+        color: var(--accent-contrast);
+        font-size: 1rem;
+        cursor: pointer;
+        width:100%;
+      }
+      .submit:focus { box-shadow: 0 8px 26px rgba(59,130,246,0.22); outline:none; }
+
+      .links {
+        display:flex;
+        justify-content:space-between;
+        font-size:0.85rem;
+        margin-top:6px;
+      }
+      .links a { color: #043266; text-decoration: none; }
+      .links a:hover { text-decoration:underline; }
+
+      .server-error {
+        display:none;
+        background: rgba(185,28,28,0.08);
+        border-left: 4px solid rgba(185,28,28,0.18);
+        padding: 8px 10px;
+        border-radius:6px;
+        color:#7f1d1d;
+        font-size:0.95rem;
+      }
+
+      @media (max-width: 520px) {
+        .card { width: calc(100% - 32px); max-width:420px; padding: 1rem; }
+        .top-link { left: 8px; top:8px; padding:6px 10px; }
+      }
+    </style>
+</head>
+<body>
+  <a class="top-link" href="index.html" aria-label="Go to site homepage">← Apply / Home</a>
+
+  <form id="loginForm" class="card" method="post" action="login.php" autocomplete="on" aria-labelledby="loginTitle" novalidate>
+    <h1 id="loginTitle">Admin Login</h1>
+
+    <div id="serverError" class="server-error" role="alert" aria-live="assertive"></div>
+
+    <div class="field">
+      <label for="username" class="visually-hidden">Username or Email</label>
+      <input type="text" id="username" name="username" placeholder="Username or Email" required aria-required="true" aria-describedby="userHelp" />
+      <div id="userError" class="error" role="alert" aria-live="assertive"></div>
+    </div>
+
+    <div class="field">
+      <label for="password" class="visually-hidden">Password</label>
+      <input type="password" id="password" name="password" placeholder="Password" required aria-required="true" autocomplete="current-password"/>
+      <div id="passError" class="error" role="alert" aria-live="assertive"></div>
+    </div>
+
+    <div class="actions">
+      <label class="remember">
+        <input type="checkbox" id="remember" name="remember" aria-label="Remember me"/>
+        Remember me
+      </label>
+      <button type="submit" class="submit">Sign in</button>
+    </div>
+
+    <div class="links">
+      <a href="register.html">Create account</a>
+      <a href="forgot.html">Forgot password?</a>
+    </div>
+  </form>
+
+  <script>
+    (function(){
+      const usernameEl = document.getElementById('username');
+      const passwordEl = document.getElementById('password');
+      const rememberEl = document.getElementById('remember');
+      const userError = document.getElementById('userError');
+      const passError = document.getElementById('passError');
+      const serverError = document.getElementById('serverError');
+      const form = document.getElementById('loginForm');
+
+      // Autofill from localStorage if remembered
+      try {
+        const remembered = localStorage.getItem('rememberUsername');
+        if (remembered) {
+          usernameEl.value = remembered;
+          rememberEl.checked = true;
+        }
+      } catch(e){ /* ignore storage errors */ }
+
+      // Client-side validation before submit + store username if remember checked
+      form.addEventListener('submit', function(evt){
+        userError.textContent = '';
+        passError.textContent = '';
+        serverError.style.display = 'none';
+        serverError.textContent = '';
+
+        let hasError = false;
+        const user = usernameEl.value.trim();
+        const pass = passwordEl.value;
+
+        if (!user) {
+          userError.textContent = 'Please enter your username or email.';
+          hasError = true;
+        } else if (user.length < 2) {
+          userError.textContent = 'Username is too short.';
+          hasError = true;
+        }
+
+        if (!pass) {
+          passError.textContent = 'Please enter your password.';
+          hasError = true;
+        } else if (pass.length < 6) {
+          passError.textContent = 'Password must be at least 6 characters.';
+          hasError = true;
+        }
+
+        if (hasError) {
+          evt.preventDefault();
+          // focus first error field
+          if (userError.textContent) usernameEl.focus();
+          else passwordEl.focus();
+          return false;
+        }
+
+        // store username in localStorage if remembered (do not store password)
+        try {
+          if (rememberEl.checked) localStorage.setItem('rememberUsername', user);
+          else localStorage.removeItem('rememberUsername');
+        } catch(e){ /* ignore storage errors */ }
+
+        // Allow form to submit normally to login.php for server auth.
+        // Optionally: convert to fetch-based auth if you update login.php to return JSON.
+        return true;
+      });
+
+      // Show inline errors as user types
+      usernameEl.addEventListener('input', function(){ userError.textContent = ''; serverError.style.display='none'; });
+      passwordEl.addEventListener('input', function(){ passError.textContent = ''; serverError.style.display='none'; });
+
+      // Keyboard: press Enter in password submits; already default. Add Escape to clear password.
+      document.addEventListener('keydown', function(e){
+        if (e.key === 'Escape') {
+          passwordEl.value = '';
+          passError.textContent = '';
+        }
+      });
+
+      // Redirect to dashboard if session active (server-side endpoint required)
+      // Create 'session_status.php' returning JSON: { "loggedIn": true } when session active.
+      (function checkSession(){
+        if (!window.fetch) return;
+        fetch('session_status.php', { credentials: 'same-origin' })
+          .then(r => r.json())
+          .then(j => {
+            if (j && j.loggedIn) {
+              // already logged in on server
+              window.location.replace('dashboard.php');
+            }
+          })
+          .catch(()=>{/* ignore if endpoint missing */});
+      })();
+
+      // If login.php redirects back with ?error=1 you can surface that by server setting a query param
+      // detect simple server error query and show inline message
+      (function showServerErrorFromQuery(){
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get('error')) {
+            serverError.textContent = params.get('msg') ? decodeURIComponent(params.get('msg')) : 'Invalid credentials.';
+            serverError.style.display = 'block';
+          }
+        } catch(e){}
+      })();
+
+    })();
+  </script>
+</body>
+</html>
